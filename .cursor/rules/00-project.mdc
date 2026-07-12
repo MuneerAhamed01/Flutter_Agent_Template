@@ -4,16 +4,16 @@ globs:
 alwaysApply: true
 ---
 
-# Template Project — Project Rules
+# ECHO — Project Rules
 
 Read `AGENTS.md` and `docs/00-START-HERE.md` before any code changes.
 
 ## Architecture
 
-- `packages/template_core` is pure Dart — ZERO Flutter imports
-- `packages/template_app` is Flutter UI only — no domain/business rules
-- Domain truth lives in `template_core`
-- UI renders view state projected from core models
+- `packages/echo_core` is pure Dart — ZERO Flutter imports
+- `packages/echo_app` is Flutter + Flame — no domain/business rules in widgets or components
+- Domain truth lives in `echo_core`
+- Game loop code lives in `echo_app/lib/game/`
 
 ## Before Coding
 
@@ -29,7 +29,7 @@ Read `AGENTS.md` and `docs/00-START-HERE.md` before any code changes.
 
 ## Never
 
-- Import Flutter in `template_core`
+- Import Flutter in `echo_core`
 - Put domain logic in widgets
 - Skip tests for core package changes
 - Create architecture without ADR

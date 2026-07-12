@@ -1,139 +1,112 @@
-# Flutter Agent Template
+# ECHO CORE GAME
 
-A reusable **agent-driven development** foundation for Flutter monorepos. Born from the [Echo Puzzle](https://github.com/) project (ECHO repo), this template extracts the AI workflow, documentation system, and layer architecture — without any product-specific game code.
+A commercial-quality **2D atmospheric sci-fi puzzle-platformer** built with Flutter and Flame. Inspired by Limbo, INSIDE, Little Nightmares, and Planet of Lana — ECHO emphasizes environmental storytelling, exploration, and carefully designed puzzles over combat.
 
 ## What This Is
 
-This is **not** a feature-rich app starter. It is an **operating system** for building Flutter apps with AI agents (Cursor):
+ECHO is a long-term commercial game project with an agent-driven development workflow:
 
-- **Prompt gate** — typed prompts enforced via `.cursor/rules/65-prompt-gate.mdc`
+- **Layer separation** — pure Dart domain logic in `echo_core`, rendering and game loop in `echo_app`
 - **Living docs** — `CURRENT_STATE.md`, RFCs, ADRs, sprint tracking
-- **Layer separation** — pure Dart core + Flutter app shell
+- **Prompt discipline** — typed AI prompts enforced via `.cursor/rules/65-prompt-gate.mdc`
 - **Quality gates** — melos analyze/test, doc check script, CI workflow
 
-## Philosophy
+## Architecture
 
-1. **RFC before code** — undocumented work stops until an RFC or ADR exists
-2. **Prompt discipline** — every task uses a template from `.cursor/prompts/`
-3. **Layer boundaries** — domain logic in `template_core`, UI in `template_app`
-4. **Docs are code** — `CURRENT_STATE.md` updates are mandatory
+```mermaid
+flowchart TB
+  subgraph app [echo_app - Flutter + Flame]
+    Game[EchoGame / Components]
+    Shell[Flutter Shell / UI]
+  end
+  subgraph core [echo_core - Pure Dart]
+    Domain[Domain Models]
+    Rules[Puzzle Rules]
+  end
+  Game --> Domain
+  Game --> Rules
+  Shell --> Game
+```
+
+| Package | Role |
+|---------|------|
+| `echo_core` | Pure Dart — domain models, puzzle rules, shared constants |
+| `echo_app` | Flutter + Flame — game loop, rendering, assets, input, audio, UI |
+
+## Current Phase
+
+**Phase 2 — Game Foundation.** Bootstrap, asset loading, fixed-resolution viewport, and world scaffold are in place. Gameplay systems (player, physics, puzzles, audio, save) are not yet implemented.
+
+See [docs/state/CURRENT_STATE.md](docs/state/CURRENT_STATE.md) for the full status.
 
 ## Quick Start
 
 ### Prerequisites
 
-- Flutter SDK (stable)
+- Flutter SDK (stable) — project uses [FVM](https://fvm.app/)
 - [Melos](https://melos.invertase.dev/): `dart pub global activate melos`
 
-### Clone and Initialize
+### Setup
 
 ```bash
-git clone <your-template-repo-url> my-new-app
-cd my-new-app
-
-# Customize project name and packages (optional — defaults work as-is)
-./tools/scripts/init_project.sh --name "My App" --slug my_app
+git clone <your-repo-url> echo-core
+cd echo-core
 
 melos bootstrap
 melos run analyze
 melos run test
 ```
 
-### Run the App
+### Run the Game
 
 ```bash
-cd packages/template_app
-flutter run
+cd packages/echo_app
+fvm flutter run
 ```
 
-### First AI Task
+## AI-Assisted Development
 
-Open in Cursor, then use a Feature prompt from `.cursor/prompts/feature.md`:
+Open in Cursor, read [AGENTS.md](AGENTS.md), then use a prompt template from `.cursor/prompts/`:
 
 ```
-Feature name: Settings screen
+Feature name: Player movement scaffold
 Layer: app
-Reference: docs/features/settings/RFC.md
-Scope: packages/template_app/lib/features/settings/
-Do NOT: Core package changes; no persistence yet
-Acceptance: Settings screen renders; widget test passes
+Reference: docs/features/foundation/RFC.md
+Scope: packages/echo_app/lib/game/
+Do NOT: Core package changes; no puzzle logic yet
+Acceptance: Player component renders; unit test passes
 Docs: CURRENT_STATE.md
 ```
 
-For exploration, use the Research template from `.cursor/prompts/research.md`.
-
-## Architecture
-
-```mermaid
-flowchart TB
-  subgraph app [template_app - Flutter]
-    UI[Widgets / Screens]
-    Infra[Infrastructure]
-  end
-  subgraph core [template_core - Pure Dart]
-    Domain[Domain Models]
-    Rules[Business Rules]
-  end
-  UI --> Domain
-  UI --> Rules
-```
-
-| Package | Role |
-|---------|------|
-| `template_core` | Pure Dart — domain logic, models, rules |
-| `template_app` | Flutter — UI, navigation, infrastructure |
-
-## What's Included
+## Key Paths
 
 | Path | Purpose |
 |------|---------|
 | `AGENTS.md` | AI agent onboarding (read first) |
-| `.cursor/rules/` | Auto-loaded Cursor rules (8 rules) |
-| `.cursor/prompts/` | 8 typed prompt templates |
-| `docs/ai/` | AI workflow, prompt guide, review checklist |
-| `docs/workflow/` | DoD, doc update matrix, development loop |
-| `docs/features/_template/` | Feature RFC template |
+| `docs/00-START-HERE.md` | Contributor entry point |
+| `docs/ai/PROJECT_CONTEXT.md` | Consolidated project context for AI |
 | `docs/state/CURRENT_STATE.md` | Living project state |
-| `tools/scripts/init_project.sh` | Bootstrap customization |
-| `tools/scripts/check_docs.sh` | Doc enforcement |
-| `melos.yaml` | Monorepo scripts |
-
-## Customization
-
-Edit `template.config.yaml` or pass flags to `init_project.sh`:
-
-```bash
-./tools/scripts/init_project.sh \
-  --name "My App" \
-  --slug my_app \
-  --core-package my_app_core \
-  --app-package my_app \
-  --description "My awesome Flutter app"
-```
-
-After init, fill in:
-
-1. `docs/vision/PRODUCT_VISION.md`
-2. `docs/ai/PROJECT_CONTEXT.md`
-3. Your first RFC in `docs/features/`
+| `docs/features/foundation/` | Foundation RFC and phase guides |
+| `packages/echo_app/lib/game/` | Flame game loop and systems |
+| `.cursor/rules/` | Auto-loaded Cursor rules |
+| `.cursor/prompts/` | Typed prompt templates |
 
 ## Commands
 
 ```bash
 melos bootstrap           # Install all package dependencies
 melos run test:core       # Fast — pure Dart, no Flutter
-melos run test:app        # Flutter widget tests
+melos run test:app        # Flutter widget and unit tests
 melos run analyze         # Static analysis
 melos run test            # Full test suite
 ```
 
-## Relationship to ECHO
+## Documentation
 
-ECHO (Echo Puzzle) is the **reference implementation** that pioneered this workflow. When ECHO improves its agent setup, generic improvements are ported back to this template. Game-specific content (Echo mechanic, RFCs, design lore) stays in ECHO only.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to evolve this template.
+- [Product vision](docs/vision/PRODUCT_VISION.md)
+- [Architecture overview](docs/architecture/OVERVIEW.md)
+- [Technology stack](docs/architecture/TECHNOLOGY_STACK.md)
+- [Contributing](CONTRIBUTING.md)
 
 ## License
 

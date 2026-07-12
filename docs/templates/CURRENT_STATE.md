@@ -13,10 +13,10 @@ Last updated: [description]
 ### Monorepo
 - [x] [item]
 
-### template_core
+### echo_core
 - [x] [item]
 
-### template_app
+### echo_app
 - [x] [item]
 
 ## What Does NOT Exist Yet

@@ -6,7 +6,7 @@ Use before marking any AI-generated work complete.
 
 - [ ] Correct layer — no domain rules in UI, no Flutter in core
 - [ ] Imports follow dependency rules in architecture docs
-- [ ] Public core API exported only via `template_core.dart`
+- [ ] Public core API exported only via `echo_core.dart`
 - [ ] No god objects — use cases over monolithic services
 
 ## Code Quality

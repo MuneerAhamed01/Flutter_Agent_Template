@@ -44,7 +44,7 @@ See [AI_PROMPT_GUIDE.md](AI_PROMPT_GUIDE.md) and `.cursor/prompts/`.
 - Invent architecture not in ADRs
 - Skip tests for core package changes
 - Hardcode colors or use `print()`
-- Import `template_core/src/` directly
+- Import `echo_core/src/` directly
 - Create undocumented folders
 
 ## Solo Dev Tips

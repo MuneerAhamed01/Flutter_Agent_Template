@@ -9,7 +9,7 @@
 
 ## Release Steps
 
-1. Bump version in `packages/template_app/pubspec.yaml`
+1. Bump version in `packages/echo_app/pubspec.yaml`
 2. Tag: `git tag vX.Y.Z`
 3. Build and distribute per your platform (App Store, Play Store, etc.)
 

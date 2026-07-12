@@ -13,7 +13,7 @@ What gets updated after every change. The machine-readable version is [DOC_UPDAT
 ## After Core API Change
 
 - `docs/architecture/OVERVIEW.md`
-- `packages/template_core/README.md`
+- `packages/echo_core/README.md`
 - ADR if breaking
 
 ## After Architecture Decision

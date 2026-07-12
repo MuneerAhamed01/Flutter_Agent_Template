@@ -9,8 +9,8 @@ A Flutter monorepo with agent-driven development standards.
 ## Non-Negotiable Architecture Rule
 
 ```
-template_core  →  pure Dart, all domain logic, zero Flutter imports
-template_app   →  Flutter UI only, renders core state
+echo_core  →  pure Dart, all domain logic, zero Flutter imports
+echo_app   →  Flutter UI only, renders core state
 ```
 
 If you break this boundary, stop and fix it before continuing.
@@ -19,8 +19,8 @@ If you break this boundary, stop and fix it before continuing.
 
 ```
 packages/
-  template_core/    Domain logic, models, business rules
-  template_app/     UI, navigation, storage, analytics
+  echo_core/    Domain logic, models, business rules
+  echo_app/     UI, navigation, storage, analytics
 docs/                  Source of truth for humans and AI
 .cursor/rules/         AI behavior rules (read automatically)
 ```
@@ -45,7 +45,7 @@ docs/                  Source of truth for humans and AI
 melos bootstrap
 melos run test:core      # fast — no Flutter needed
 melos run analyze
-cd packages/template_app && flutter run
+cd packages/echo_app && flutter run
 ```
 
 ## For AI Agents

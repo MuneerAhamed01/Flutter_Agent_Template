@@ -7,7 +7,7 @@
 [what decision needs to be made]
 
 ### Constraints
-- template_core must remain pure Dart
+- echo_core must remain pure Dart
 - [other constraints]
 
 ### Output

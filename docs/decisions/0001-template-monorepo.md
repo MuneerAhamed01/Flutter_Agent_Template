@@ -14,8 +14,8 @@ We need a Flutter project structure that:
 
 Use a Melos monorepo with two packages:
 
-- `template_core` — pure Dart, all domain logic
-- `template_app` — Flutter UI shell
+- `echo_core` — pure Dart, all domain logic
+- `echo_app` — Flutter UI shell
 
 ## Consequences
 

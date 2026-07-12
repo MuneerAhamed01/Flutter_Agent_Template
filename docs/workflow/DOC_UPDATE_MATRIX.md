@@ -5,7 +5,7 @@ After every implementation, update the required docs.
 | Change Type | Required Updates |
 |-------------|------------------|
 | **New feature** | Feature RFC, feature README, `CURRENT_STATE.md`, `CHANGELOG.md` (if user-visible) |
-| **Core API change** | `architecture/OVERVIEW.md`, `template_core/README.md`, ADR if breaking |
+| **Core API change** | `architecture/OVERVIEW.md`, `echo_core/README.md`, ADR if breaking |
 | **New dependency** | ADR, `CURRENT_STATE.md`, `architecture/TECHNOLOGY_STACK.md` |
 | **Product vision change** | `vision/PRODUCT_VISION.md`, `CURRENT_STATE.md` |
 | **Design token change** | Theme README, `CURRENT_STATE.md` |

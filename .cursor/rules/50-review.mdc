@@ -10,7 +10,7 @@ Before finishing any task, verify:
 
 ## Architecture
 - Correct layer (core / app / docs)
-- No Flutter in `template_core`
+- No Flutter in `echo_core`
 - No domain rules in widgets
 
 ## Quality

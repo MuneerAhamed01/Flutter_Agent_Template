@@ -1,0 +1,13 @@
+project_name: "ECHO"
+project_slug: "echo"
+project_description: "A commercial-quality 2D atmospheric sci-fi puzzle-platformer built with Flutter and Flame."
+core_package: "echo_core"
+app_package: "echo_app"
+melos_name: "echo"
+dart_sdk: "^3.12.0"
+state_doc: "docs/state/CURRENT_STATE.md"
+
+layers:
+  - core
+  - app
+  - docs

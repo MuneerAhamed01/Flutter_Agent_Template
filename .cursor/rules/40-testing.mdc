@@ -1,19 +1,19 @@
 ---
 description: Testing rules — applies when editing tests or core package
-globs: packages/**/test/**,packages/template_core/**
+globs: packages/**/test/**,packages/echo_core/**
 alwaysApply: false
 ---
 
 # Testing Rules
 
-## template_core
+## echo_core
 
 - Every new public method needs a unit test in `test/unit/`
 - Run fast feedback: `melos run test:core`
 - No Flutter — pure `dart test` only
 - Test determinism: same inputs → same outputs
 
-## template_app
+## echo_app
 
 - `test/unit/` — config, use cases, serializers (no Flutter binding)
 - `test/widget/` — screen smoke tests

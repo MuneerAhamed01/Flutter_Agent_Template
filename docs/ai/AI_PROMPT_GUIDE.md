@@ -6,7 +6,7 @@ Every task prompt must include:
 
 | Field | Example |
 |-------|---------|
-| **Scope** | `packages/template_core/lib/src/` |
+| **Scope** | `packages/echo_core/lib/src/` |
 | **Layer** | `core` |
 | **Reference** | `docs/features/my-feature/RFC.md` |
 | **Do NOT** | `No Flutter imports; no UI changes` |
@@ -33,18 +33,18 @@ Copy from [`.cursor/prompts/`](../../.cursor/prompts/):
 ### Core
 
 ```
-Scope: packages/template_core/lib/src/greeting.dart
+Scope: packages/echo_core/lib/src/greeting.dart
 Layer: core
 Reference: docs/features/greeting/RFC.md
 Do NOT: Flutter imports; UI types
-Acceptance: Greeting unit tests pass; exported via template_core.dart
+Acceptance: Greeting unit tests pass; exported via echo_core.dart
 Docs: CURRENT_STATE.md, RFC → Shipped
 ```
 
 ### App
 
 ```
-Scope: packages/template_app/lib/features/home/presentation/
+Scope: packages/echo_app/lib/features/home/presentation/
 Layer: app
 Reference: docs/features/greeting/RFC.md
 Do NOT: Domain logic in widgets

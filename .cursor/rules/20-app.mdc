@@ -1,39 +1,42 @@
 ---
-description: Flutter app rules — applies when editing template_app
-globs: packages/template_app/**
+description: Flutter app rules — applies when editing echo_app
+globs: packages/echo_app/**
 alwaysApply: false
 ---
 
-# template_app Rules
+# echo_app Rules
 
-## Presentation Only
+## Layering
 
-- Widgets render state — no domain rules in `build()`
-- Controllers bridge core models → view state
-- Use your chosen state management (Riverpod, Bloc, etc.) consistently
+- `lib/game/` — Flame game loop, components, world (no domain rules)
+- `lib/app/` — Flutter shell, overlays, menus (future)
+- Use Riverpod for app-level state and DI
 
-## Feature Structure
+## Flame Components
+
+- Components render and simulate — no puzzle/business rules inline
+- Domain decisions come from `echo_core`; components consume results via providers or injected services
+
+## Structure
 
 ```
-features/<name>/
-  presentation/screens/
-  presentation/widgets/
-  presentation/controllers/
-  application/use_cases/
+lib/
+  game/           # EchoGame, components, systems
+  app/            # MaterialApp shell, GameWidget host
+  features/       # Future overlay UI features
 ```
 
 ## Theme
 
-- No hardcoded `Color(0xFF...)` in widgets
-- Use theme tokens and `Theme.of(context)`
+- Prefer theme tokens for Flutter UI overlays
+- Game canvas colors may be defined on `EchoGame` (e.g. `backgroundColor()`)
 
 ## State
 
-- Watch state in build methods
-- Read state in callbacks only
-- Dispose resources in lifecycle hooks
+- Watch providers in build methods
+- Read providers in callbacks only
 
 ## Dependencies
 
-- May import `package:template_core/template_core.dart`
+- May import `package:echo_core/echo_core.dart`
 - Never duplicate core logic in app layer

@@ -23,7 +23,7 @@ melos run test
 ## Run the App
 
 ```bash
-cd packages/template_app
+cd packages/echo_app
 flutter run
 ```
 
@@ -40,7 +40,7 @@ flutter run
 Feature name: Home screen greeting
 Layer: app
 Reference: docs/features/home-greeting/RFC.md
-Scope: packages/template_app/lib/features/home/
+Scope: packages/echo_app/lib/features/home/
 Do NOT: Add navigation; no core package changes
 Acceptance: Widget test passes; greeting shows app name from core
 Docs: CURRENT_STATE.md

@@ -21,15 +21,17 @@
 │   ├── vision/               # Product vision
 │   └── workflow/             # DoD, doc matrix, development
 ├── packages/
-│   ├── template_core/     # Pure Dart domain package
+│   ├── echo_core/     # Pure Dart domain package
 │   │   ├── lib/
-│   │   │   ├── template_core.dart   # Public barrel
+│   │   │   ├── echo_core.dart   # Public barrel
 │   │   │   └── src/                    # Internal implementation
 │   │   └── test/unit/
-│   └── template_app/      # Flutter app
+│   └── echo_app/      # Flutter + Flame app
+│       ├── assets/                  # images, audio, levels
 │       ├── lib/
 │       │   ├── main.dart
-│       │   └── features/
+│       │   ├── app/                 # Flutter shell
+│       │   └── game/                # Flame game loop
 │       └── test/
 │           ├── unit/
 │           └── widget/
@@ -41,8 +43,8 @@
 
 | Path | Owner doc |
 |------|-----------|
-| `packages/template_core/` | [folders/template_core.md](../folders/template_core.md) |
-| `packages/template_app/` | [folders/template_app.md](../folders/template_app.md) |
+| `packages/echo_core/` | [folders/echo_core.md](../folders/echo_core.md) |
+| `packages/echo_app/` | [folders/echo_app.md](../folders/echo_app.md) |
 
 ## Related
 

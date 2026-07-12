@@ -1,10 +1,10 @@
 ---
-description: Core package rules — applies when editing template_core
-globs: packages/template_core/**
+description: Core package rules — applies when editing echo_core
+globs: packages/echo_core/**
 alwaysApply: false
 ---
 
-# template_core Rules
+# echo_core Rules
 
 ## This package is PURE DART
 
@@ -16,11 +16,11 @@ alwaysApply: false
 
 - Business rules and state mutations live here
 - State is immutable — use `copyWith` or new instances
-- Public API exported only through `lib/template_core.dart`
+- Public API exported only through `lib/echo_core.dart`
 
 ## Public API
 
-Export only through `lib/template_core.dart`. Internal code in `lib/src/`.
+Export only through `lib/echo_core.dart`. Internal code in `lib/src/`.
 
 ## Tests Required
 

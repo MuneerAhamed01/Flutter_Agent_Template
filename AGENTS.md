@@ -4,15 +4,15 @@
 
 ## Project
 
-A Flutter monorepo with agent-driven development standards.
+ECHO — a commercial-quality 2D atmospheric sci-fi puzzle-platformer (Flutter + Flame monorepo).
 
 ## Hard Constraints
 
-1. **NEVER import Flutter in `packages/template_core`** — it is pure Dart
-2. **NEVER put domain/business rules in Flutter widgets or controllers** — use `template_core`
+1. **NEVER import Flutter in `packages/echo_core`** — it is pure Dart
+2. **NEVER put domain/business rules in Flutter widgets or controllers** — use `echo_core`
 3. **ALWAYS read `docs/00-START-HERE.md` first**
 4. **ALWAYS update `docs/state/CURRENT_STATE.md` after changes**
-5. **ALWAYS write core package tests when touching `template_core`**
+5. **ALWAYS write core package tests when touching `echo_core`**
 6. **NEVER create folders without updating `docs/folders/`**
 7. **NEVER make architectural changes without an ADR**
 
@@ -40,8 +40,8 @@ Full AI docs in `docs/ai/`:
 ## Monorepo Map
 
 ```
-packages/template_core/   Pure Dart — domain logic, models, rules
-packages/template_app/    Flutter — widgets, navigation, infrastructure
+packages/echo_core/   Pure Dart — domain logic, models, rules
+packages/echo_app/    Flutter + Flame — game loop, shell, assets
 docs/                        Source of truth
 .cursor/rules/               AI behavior rules (read automatically)
 ```
@@ -63,10 +63,10 @@ Docs: [from DOC_UPDATE_MATRIX]
 
 | Layer | Location | Contains |
 |-------|----------|----------|
-| Core | `packages/template_core/` | Domain models, business rules |
-| Application | `packages/template_app/lib/application/` | Use cases |
-| Presentation | `packages/template_app/lib/features/*/presentation/` | Widgets, controllers |
-| Infrastructure | `packages/template_app/lib/infrastructure/` | Storage, analytics |
+| Core | `packages/echo_core/` | Domain models, business rules |
+| Application | `packages/echo_app/lib/application/` | Use cases |
+| Presentation | `packages/echo_app/lib/features/*/presentation/` | Widgets, controllers |
+| Infrastructure | `packages/echo_app/lib/infrastructure/` | Storage, analytics |
 
 ## Common Mistakes to Avoid
 
@@ -74,7 +74,7 @@ Docs: [from DOC_UPDATE_MATRIX]
 - Using `print()` instead of a logger
 - Hardcoding colors instead of theme tokens
 - Creating god-object services — use use cases
-- Importing `template_core/src/` directly — use barrel `template_core.dart`
+- Importing `echo_core/src/` directly — use barrel `echo_core.dart`
 - Skipping doc updates after implementation
 
 ## Commands
@@ -84,7 +84,7 @@ melos bootstrap
 melos run test:core     # Fast — no Flutter
 melos run analyze
 melos run test
-cd packages/template_app && flutter run
+cd packages/echo_app && flutter run
 ```
 
 ## Definition of Done

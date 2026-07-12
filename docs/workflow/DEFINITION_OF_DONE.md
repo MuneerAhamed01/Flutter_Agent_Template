@@ -12,7 +12,7 @@ A feature is **not complete** until every applicable item is checked.
 
 ## Tests
 
-- [ ] Core unit tests (if `template_core` touched)
+- [ ] Core unit tests (if `echo_core` touched)
 - [ ] Use case tests (if application layer touched)
 - [ ] Widget test for new screens (if UI touched)
 - [ ] All tests pass: `melos run test`

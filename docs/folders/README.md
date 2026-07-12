@@ -4,7 +4,7 @@ Every top-level folder must have a doc here.
 
 | Folder | Doc |
 |--------|-----|
-| `packages/template_core/` | [template_core.md](template_core.md) |
-| `packages/template_app/` | [template_app.md](template_app.md) |
+| `packages/echo_core/` | [echo_core.md](echo_core.md) |
+| `packages/echo_app/` | [echo_app.md](echo_app.md) |
 
 When creating a new folder, add an entry here.

@@ -20,3 +20,6 @@ coverage/
 
 # Melos
 .melos_tool/
+
+# FVM Version Cache
+.fvm/

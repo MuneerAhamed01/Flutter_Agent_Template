@@ -1,4 +1,4 @@
-name: template_project
+name: echo
 
 packages:
   - packages/**
@@ -26,11 +26,11 @@ scripts:
     description: Run all tests (core via dart test, app via flutter test).
 
   test:core:
-    run: melos exec --scope=template_core -- dart test
+    run: melos exec --scope=echo_core -- dart test
     description: Run core package tests only (fast, no Flutter).
 
   test:app:
-    run: melos exec --scope=template_app -- flutter test
+    run: melos exec --scope=echo_app -- flutter test
     description: Run Flutter app tests.
 
   format:

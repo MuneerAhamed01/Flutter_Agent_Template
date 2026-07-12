@@ -2,12 +2,12 @@
 
 ## Packages
 
-- `template_core` and `template_app` use independent semver in `pubspec.yaml`
+- `echo_core` and `echo_app` use independent semver in `pubspec.yaml`
 - Bump minor for new features, patch for fixes
 
 ## App Releases
 
-- App version: `MAJOR.MINOR.PATCH+BUILD` in `template_app/pubspec.yaml`
+- App version: `MAJOR.MINOR.PATCH+BUILD` in `echo_app/pubspec.yaml`
 - Document user-visible changes in `docs/changelog/CHANGELOG.md`
 
 ## Template Repo
