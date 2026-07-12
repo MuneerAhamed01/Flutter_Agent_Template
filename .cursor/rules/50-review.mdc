@@ -1,0 +1,26 @@
+---
+description: Review rules — apply before marking work complete
+globs:
+alwaysApply: true
+---
+
+# Review Rules
+
+Before finishing any task, verify:
+
+## Architecture
+- Correct layer (core / app / docs)
+- No Flutter in `template_core`
+- No domain rules in widgets
+
+## Quality
+- `melos run analyze` passes
+- `melos run test` passes
+- No `print()`, no hardcoded colors
+
+## Documentation
+- `docs/state/CURRENT_STATE.md` updated
+- DOC_UPDATE_MATRIX items addressed
+
+Full checklist: `docs/ai/AI_REVIEW_CHECKLIST.md`
+Definition of Done: `docs/workflow/DEFINITION_OF_DONE.md`

@@ -1,0 +1,35 @@
+---
+description: Core package rules — applies when editing template_core
+globs: packages/template_core/**
+alwaysApply: false
+---
+
+# template_core Rules
+
+## This package is PURE DART
+
+- No `import 'package:flutter/...'`
+- No UI concepts (colors, animations, gestures)
+- No storage, analytics, or network calls
+
+## Domain Logic
+
+- Business rules and state mutations live here
+- State is immutable — use `copyWith` or new instances
+- Public API exported only through `lib/template_core.dart`
+
+## Public API
+
+Export only through `lib/template_core.dart`. Internal code in `lib/src/`.
+
+## Tests Required
+
+Every new public method needs a unit test in `test/unit/`.
+
+Run: `melos run test:core`
+
+## Key Principles
+
+- Deterministic: same inputs → same outputs
+- No side effects in pure functions
+- Keep dependencies minimal

@@ -1,0 +1,29 @@
+---
+description: Testing rules — applies when editing tests or core package
+globs: packages/**/test/**,packages/template_core/**
+alwaysApply: false
+---
+
+# Testing Rules
+
+## template_core
+
+- Every new public method needs a unit test in `test/unit/`
+- Run fast feedback: `melos run test:core`
+- No Flutter — pure `dart test` only
+- Test determinism: same inputs → same outputs
+
+## template_app
+
+- `test/unit/` — config, use cases, serializers (no Flutter binding)
+- `test/widget/` — screen smoke tests
+- Run: `melos run test:app`
+- Widget tests should not initialize external services — use test overrides/mocks
+
+## Before Finishing
+
+```bash
+melos run test
+```
+
+See `docs/standards/TESTING.md` if present.

@@ -1,0 +1,31 @@
+---
+description: Documentation update rules
+globs: docs/**
+alwaysApply: false
+---
+
+# Documentation Rules
+
+## Mandatory Updates
+
+After any implementation, update `docs/state/CURRENT_STATE.md`.
+
+See `docs/workflow/DOC_UPDATE_MATRIX.md` for full matrix.
+
+## Document Types
+
+- **RFC** — before feature implementation (`docs/features/`)
+- **ADR** — before architectural decisions (`docs/decisions/`)
+- **CURRENT_STATE** — after every merge (living doc)
+- **CHANGELOG** — user-visible changes only
+
+## AI Must Not
+
+- Invent architecture not documented in ADRs
+- Skip CURRENT_STATE updates
+- Create folders without `docs/folders/` entry
+
+## Templates
+
+- Feature RFC: `docs/features/_template/RFC.md`
+- ADR format: `docs/decisions/0001-template-monorepo.md`

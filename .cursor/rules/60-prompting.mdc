@@ -1,0 +1,36 @@
+---
+description: Prompting standards for all AI interactions
+globs:
+alwaysApply: true
+---
+
+# Prompting Rules
+
+Every implementation request must include:
+
+```
+Scope: [files/areas]
+Layer: [core | app | docs]
+Reference: [RFC, ADR, or doc]
+Do NOT: [exclusions]
+Acceptance: [testable criteria]
+Docs: [from DOC_UPDATE_MATRIX]
+```
+
+## Templates
+
+Use `.cursor/prompts/` — see `.cursor/prompts/README.md`
+
+## Guides
+
+- `docs/ai/AI_PROMPT_GUIDE.md` — examples by layer
+- `docs/ai/AI_WORKFLOW.md` — end-to-end loop
+
+## Undocumented Work
+
+Stop. Draft RFC or ADR before implementing.
+
+## Enforcement
+
+Every message is validated per `65-prompt-gate.mdc` (Agent + Ask).
+On failure, use the exact refusal format — do not proceed.

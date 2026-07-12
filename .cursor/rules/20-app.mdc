@@ -1,0 +1,39 @@
+---
+description: Flutter app rules — applies when editing template_app
+globs: packages/template_app/**
+alwaysApply: false
+---
+
+# template_app Rules
+
+## Presentation Only
+
+- Widgets render state — no domain rules in `build()`
+- Controllers bridge core models → view state
+- Use your chosen state management (Riverpod, Bloc, etc.) consistently
+
+## Feature Structure
+
+```
+features/<name>/
+  presentation/screens/
+  presentation/widgets/
+  presentation/controllers/
+  application/use_cases/
+```
+
+## Theme
+
+- No hardcoded `Color(0xFF...)` in widgets
+- Use theme tokens and `Theme.of(context)`
+
+## State
+
+- Watch state in build methods
+- Read state in callbacks only
+- Dispose resources in lifecycle hooks
+
+## Dependencies
+
+- May import `package:template_core/template_core.dart`
+- Never duplicate core logic in app layer

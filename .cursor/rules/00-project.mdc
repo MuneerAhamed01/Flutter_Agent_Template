@@ -1,0 +1,35 @@
+---
+description: Core project rules for all AI interactions
+globs:
+alwaysApply: true
+---
+
+# Template Project — Project Rules
+
+Read `AGENTS.md` and `docs/00-START-HERE.md` before any code changes.
+
+## Architecture
+
+- `packages/template_core` is pure Dart — ZERO Flutter imports
+- `packages/template_app` is Flutter UI only — no domain/business rules
+- Domain truth lives in `template_core`
+- UI renders view state projected from core models
+
+## Before Coding
+
+1. Read `docs/state/CURRENT_STATE.md`
+2. Check for existing RFC in `docs/features/`
+3. Identify which layer you are changing
+
+## After Coding
+
+1. Update `docs/state/CURRENT_STATE.md`
+2. Follow `docs/workflow/DOC_UPDATE_MATRIX.md`
+3. Run `melos run analyze && melos run test`
+
+## Never
+
+- Import Flutter in `template_core`
+- Put domain logic in widgets
+- Skip tests for core package changes
+- Create architecture without ADR
